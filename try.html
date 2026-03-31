@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swasthya Care | India's Premier Hospital</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CSS Variables & Reset --- */
+        :root {
+            --primary-color: #005eb8; /* Standard Medical Blue */
+            --primary-dark: #004494;
+            --accent-color: #00b894; /* Teal/Green for health */
+            --secondary-color: #fdcb6e; /* Gold for premium/trust */
+            --text-dark: #2d3436;
+            --text-light: #636e72;
+            --bg-light: #f5f6fa;
+            --white: #ffffff;
+            --whatsapp-green: #25d366;
+            --shadow: 0 10px 30px rgba(0,0,0,0.08);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+
+        /* --- Utilities --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-padding { padding: 80px 0; }
+        .text-center { text-align: center; }
+        
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+
+        .section-subtitle {
+            color: var(--primary-color);
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        /* --- Header --- */
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .top-bar {
+            background-color: var(--primary-dark);
+            color: var(--white);
+            font-size: 0.85rem;
+            padding: 8px 0;
+        }
+
+        .top-bar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .logo i { color: var(--accent-color); }
+
+        .nav-links { display: flex; gap: 25px; align-items: center; }
+        .nav-links a { font-weight: 500; font-size: 0.95rem; transition: 0.3s; }
+        .nav-links a:hover { color: var(--primary-color); }
+
+        .appointment-btn-small {
+            background-color: var(--secondary-color);
+            color: var(--text-dark);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+        }
+
+        .mobile-toggle { display: none; font-size: 1.5rem; cursor: pointer; }
+
+        /* --- Hero Section --- */
+        .hero {
+            background: linear-gradient(rgba(0, 46, 102, 0.7), rgba(0, 46, 102, 0.7)), url('https://picsum.photos/seed/indian_hospital/1920/1080');
+            background-size: cover;
+            background-position: center;
+            height: 90vh;
+            display: flex;
+            align-items: center;
+            color: var(--white);
+            margin-top: 0;
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            max-width: 700px;
+        }
+
+        .nabh-badge {
+            background-color: rgba(255,255,255,0.2);
+            backdrop-filter: blur(5px);
+            padding: 5px 15px;
+            border-radius: 4px;
+            border: 1px solid rgba(255,255,255,0.4);
+            display: inline-block;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        /* --- Stats Banner --- */
+        .stats-banner {
+            background: var(--white);
+            margin-top: -60px;
+            position: relative;
+            z-index: 10;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            padding: 30px;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+        .stat-item p { font-size: 0.9rem; color: var(--text-light); font-weight: 500; }
+
+        /* --- Services --- */
+        .services { background-color: var(--bg-light); }
+        
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 8px;
+            transition: var(--transition);
+            border-bottom: 3px solid transparent;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-bottom-color: var(--primary-color);
+            box-shadow: var(--shadow);
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(0, 94, 184, 0.1);
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 { margin-bottom: 10px; }
+        .service-card a {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-top: 15px;
+            display: inline-block;
+            font-size: 0.9rem;
+        }
+
+        /* --- Insurance/TPA Section --- */
+        .insurance-section {
+            background-color: #fff;
+            text-align: center;
+        }
+
+        .tpa-logos {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 40px;
+            align-items: center;
+        }
+
+        .tpa-badge {
+            border: 2px solid #ddd;
+            padding: 10px 20px;
+            border-radius: 5px;
+            color: #555;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        /* --- Doctors --- */
+        .doctors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .doctor-card {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            background: var(--white);
+        }
+
+        .doctor-img {
+            height: 300px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .doctor-info { padding: 20px; text-align: center; }
+        .doctor-info h3 { color: var(--text-dark); margin-bottom: 5px; }
+        .doctor-info span { color: var(--primary-color); font-weight: 600; display: block; margin-bottom: 10px; font-size: 0.9rem; }
+        .doctor-info p { font-size: 0.85rem; color: var(--text-light); margin-bottom: 15px; }
+
+        /* --- Appointment Form --- */
+        .appointment-section {
+            background: linear-gradient(rgba(0, 94, 184, 0.9), rgba(0, 94, 184, 0.9)), url('https://picsum.photos/seed/hospital_india_interior/1920/600');
+            background-size: cover;
+            color: var(--white);
+        }
+
+        .form-wrapper {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 10px;
+            max-width: 700px;
+            margin: 40px auto 0;
+            color: var(--text-dark);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group { margin-bottom: 20px; }
+        .form-group.full { grid-column: span 2; }
+
+        label { display: block; margin-bottom: 8px; font-weight: 500; font-size: 0.9rem; }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: inherit;
+        }
+
+        input:focus, select:focus { outline: 1px solid var(--primary-color); border-color: var(--primary-color); }
+
+        .submit-btn {
+            width: 100%;
+            background-color: var(--accent-color);
+            color: var(--white);
+            border: none;
+            padding: 15px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .submit-btn:hover { background-color: #00a383; }
+
+        /* --- Footer --- */
+        footer { background-color: #1e272e; color: #b2bec3; padding-top: 60px; }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            padding-bottom: 40px;
+        }
+
+        .footer-col h4 { color: var(--white); margin-bottom: 20px; font-size: 1.2rem; }
+        .footer-col ul li { margin-bottom: 12px; }
+        .footer-col ul li a:hover { color: var(--accent-color); padding-left: 5px; transition: 0.3s; }
+        
+        .contact-item { display: flex; gap: 15px; margin-bottom: 15px; }
+        .contact-item i { color: var(--accent-color); margin-top: 5px; }
+
+        .copyright {
+            border-top: 1px solid #353b48;
+            text-align: center;
+            padding: 20px 0;
+            font-size: 0.9rem;
+        }
+
+        /* --- Floating WhatsApp --- */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--whatsapp-green);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+            z-index: 100;
+            transition: 0.3s;
+        }
+        .whatsapp-float:hover { transform: scale(1.1); }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            .top-bar { display: none; }
+            .nav-links {
+                position: fixed;
+                top: 70px; left: -100%;
+                background: var(--white);
+                flex-direction: column;
+                width: 100%;
+                padding: 20px;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+                transition: 0.3s;
+            }
+            .nav-links.active { left: 0; }
+            .mobile-toggle { display: block; }
+            .stats-banner { grid-template-columns: 1fr 1fr; margin-top: 20px; gap: 20px; }
+            .hero h1 { font-size: 2.5rem; }
+            .form-grid { grid-template-columns: 1fr; }
+            .form-group.full { grid-column: span 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <span><i class="fas fa-envelope"></i> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="f990979f96b98a8e988a8d9180989a988b9cd79097">[email&#160;protected]</a></span>
+            <span><i class="fas fa-phone-alt"></i> Emergency: +91 98765 43210</span>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-plus-square"></i> Swasthya Care
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#departments">Departments</a></li>
+                <li><a href="#doctors">Doctors</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#appointment" class="appointment-btn-small">Book Appointment</a></li>
+            </ul>
+            <div class="mobile-toggle" id="mobileToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <span class="nabh-badge"><i class="fas fa-certificate"></i> NABH Accredited Hospital</span>
+                <h1>World-Class Healthcare at Affordable Costs in India</h1>
+                <p>Experience advanced medical treatments with India's top specialists. Combining modern technology with compassionate care for your well-being.</p>
+                <a href="#appointment" class="btn btn-primary">Book Consultation</a>
+                <a href="#departments" class="btn btn-outline" style="color:white; border-color:white; margin-left:10px;">View Specialties</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Banner -->
+    <div class="container">
+        <div class="stats-banner">
+            <div class="stat-item">
+                <h3>25+</h3>
+                <p>Years Experience</p>
+            </div>
+            <div class="stat-item">
+                <h3>50+</h3>
+                <p>Specialists</p>
+            </div>
+            <div class="stat-item">
+                <h3>100k+</h3>
+                <p>Happy Patients</p>
+            </div>
+            <div class="stat-item">
+                <h3>24/7</h3>
+                <p>Emergency Support</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services Section -->
+    <section id="departments" class="section-padding services">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-subtitle">Centers of Excellence</span>
+                <h2 class="section-title">Our Medical Specialties</h2>
+                <p style="max-width:600px; margin:0 auto; color:var(--text-light);">Comprehensive care across major medical disciplines under one roof.</p>
+            </div>
+
+            <div class="service-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-heartbeat"></i></div>
+                    <h3>Cardiology</h3>
+                    <p>Advanced cardiac care including angiography, bypass surgery, and preventive heart checkups.</p>
+                    <a href="#">Learn More &rarr;</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-brain"></i></div>
+                    <h3>Neurology</h3>
+                    <p>Expert treatment for stroke, epilepsy, and neurological disorders with state-of-the-art imaging.</p>
+                    <a href="#">Learn More &rarr;</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-baby"></i></div>
+                    <h3>Mother & Child</h3>
+                    <p>Complete maternity care, NICU facilities, and pediatric services for your little ones.</p>
+                    <a href="#">Learn More &rarr;</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-bone"></i></div>
+                    <h3>Orthopedics</h3>
+                    <p>Joint replacement surgeries, trauma care, and sports medicine rehabilitation.</p>
+                    <a href="#">Learn More &rarr;</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-leaf"></i></div>
+                    <h3>Ayurveda & Wellness</h3>
+                    <p>Integrative medicine combining Panchakarma therapies with modern diagnostics.</p>
+                    <a href="#">Learn More &rarr;</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-comments"></i></div>
+                    <h3>Telemedicine</h3>
+                    <p>Consult with our specialists from the comfort of your home via video call.</p>
+                    <a href="#">Learn More &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Insurance Section -->
+    <section class="section-padding insurance-section">
+        <div class="container">
+            <h2 class="section-title">Cashless Hospitalization</h2>
+            <p>We accept all major Third Party Administrators (TPA) and Health Insurance Cards.</p>
+            <div class="tpa-logos">
+                <div class="tpa-badge">Star Health</div>
+                <div class="tpa-badge">ICICI Lombard</div>
+                <div class="tpa-badge">HDFC Ergo</div>
+                <div class="tpa-badge">Bajaj Allianz</div>
+                <div class="tpa-badge">Religare Health</div>
+                <div class="tpa-badge">CGHS / ECHS</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doctors Section -->
+    <section id="doctors" class="section-padding">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-subtitle">Medical Experts</span>
+                <h2 class="section-title">Meet Our Doctors</h2>
+            </div>
+            <div class="doctors-grid" style="margin-top:40px;">
+                <!-- Doctor 1 -->
+                <div class="doctor-card">
+                    <img src="https://media.istockphoto.com/id/177373093/photo/indian-male-doctor.jpg?s=612x612&w=0&k=20&c=5FkfKdCYERkAg65cQtdqeO_D0JMv6vrEdPw3mX1Lkfg=" alt="Doctor" class="doctor-img">
+                    <div class="doctor-info">
+                        <h3>Dr. Rajesh Verma</h3>
+                        <span>MBBS, MD (Cardiology)</span>
+                        <p>Senior Interventional Cardiologist with 20 years of experience.</p>
+                        <a href="#" style="color:var(--primary-color); font-weight:600;">View Profile</a>
+                    </div>
+                </div>
+                <!-- Doctor 2 -->
+                <div class="doctor-card">
+                    <img src="https://media.istockphoto.com/id/1398828096/photo/portrait-of-a-young-indian-doctor-wearing-a-stethoscope-sitting-in-a-office-writing-a.jpg?s=612x612&w=0&k=20&c=JHRk3XilS2_pzTTcuozuVTX49I7AXuI8vN_NjHJQ04w=" alt="Doctor" class="doctor-img">
+                    <div class="doctor-info">
+                        <h3>Dr. Priya Sharma</h3>
+                        <span>MBBS, MS (Obstetrics & Gynaecology)</span>
+                        <p>Expert in high-risk pregnancies and laparoscopic surgeries.</p>
+                        <a href="#" style="color:var(--primary-color); font-weight:600;">View Profile</a>
+                    </div>
+                </div>
+                <!-- Doctor 3 -->
+                <div class="doctor-card">
+                    <img src="https://t4.ftcdn.net/jpg/07/07/89/33/360_F_707893394_5DEhlBjWOmse1nyu0rC9T7ZRvsAFDkYC.jpg" alt="Doctor" class="doctor-img">
+                    <div class="doctor-info">
+                        <h3>Dr. Amit Patel</h3>
+                        <span>MBBS, DNB (Orthopedics)</span>
+                        <p>Specialist in Joint Replacement and Sports Medicine.</p>
+                        <a href="#" style="color:var(--primary-color); font-weight:600;">View Profile</a>
+                    </div>
+                </div>
+                <!-- Doctor 4 -->
+                <div class="doctor-card">
+                    <img src="https://media.istockphoto.com/id/1293373291/photo/portrait-of-confident-ethnic-female-doctor.jpg?s=612x612&w=0&k=20&c=CJsw6IgTecJZoBeVXqZdvh2BI-NyVa-8VcQM3fPhbYc=" alt="Doctor" class="doctor-img">
+                    <div class="doctor-info">
+                        <h3>Dr. Sunita Gupta</h3>
+                        <span>MBBS, MD (Pediatrics)</span>
+                        <p>Dedicated to child care, vaccination, and nutrition guidance.</p>
+                        <a href="#" style="color:var(--primary-color); font-weight:600;">View Profile</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Appointment Section -->
+    <section id="appointment" class="section-padding appointment-section">
+        <div class="container">
+            <div class="text-center" style="color:white;">
+                <h2 class="section-title" style="color:white;">Book an Appointment</h2>
+                <p>Fill the form below and our team will contact you to confirm your slot.</p>
+            </div>
+            
+            <div class="form-wrapper">
+                <form onsubmit="handleBooking(event)">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Patient Name</label>
+                            <input type="text" placeholder="Enter full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number (+91)</label>
+                            <input type="tel" placeholder="e.g. 9876543210" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Select Department</label>
+                            <select required>
+                                <option value="">Choose...</option>
+                                <option>Cardiology</option>
+                                <option>Orthopedics</option>
+                                <option>Gynecology</option>
+                                <option>Pediatrics</option>
+                                <option>Ayurveda</option>
+                                <option>General Physician</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Preferred Date</label>
+                            <input type="date" required>
+                        </div>
+                        <div class="form-group full">
+                            <label>Address / City</label>
+                            <input type="text" placeholder="Enter your city and area">
+                        </div>
+                        <div class="form-group full">
+                            <label>Message (Optional)</label>
+                            <textarea rows="3" placeholder="Describe your symptoms..."></textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="submit-btn">Confirm Appointment</button>
+                    <p style="font-size:0.8rem; margin-top:10px; text-align:center; color:#666;">
+                        <i class="fas fa-lock"></i> Your information is secure with us.
+                    </p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3 class="logo" style="margin-bottom:20px; color:white;">
+                        <i class="fas fa-plus-square" style="color:var(--accent-color);"></i> Swasthya Care
+                    </h3>
+                    <p>A trusted name in Indian healthcare, delivering affordable and quality medical services for over two decades.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#doctors">Our Doctors</a></li>
+                        <li><a href="#">Insurance & TPA</a></li>
+                        <li><a href="#">Health Packages</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>123, Medical Complex, MG Road,<br>Bangalore, Karnataka - 560001</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+91 98765 43210<br>+91 80 2233 4455</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="432b262f33272630280330342230372b3a22202231266d2a2d">[email&#160;protected]</a></span>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Swasthya Care Hospitals. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        // Mobile Menu Toggle
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        mobileToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Handle Form Submit
+        function handleBooking(e) {
+            e.preventDefault();
+            const btn = document.querySelector('.submit-btn');
+            const originalText = btn.innerText;
+
+            btn.innerText = "Request Sent! We will call you soon.";
+            btn.style.backgroundColor = "#27ae60"; // Success Green
+            
+            setTimeout(() => {
+                btn.innerText = originalText;
+                btn.style.backgroundColor = "";
+                e.target.reset();
+            }, 3000);
+        }
+    </script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"499e684b7b1043878977050a0a606794","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
